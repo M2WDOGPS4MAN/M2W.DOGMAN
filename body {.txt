@@ -1,0 +1,117 @@
+body {
+    background-color: #0a0a0a;
+    color: #33ff33;
+    font-family: "Courier New", Courier, monospace;
+    margin: 0;
+    padding: 30px;
+}
+
+/* Main Terminal Box */
+.terminal-window {
+    max-width: 960px;
+    margin: 20px auto;
+    background-color: #111315;
+    border: 2px solid #2b3036;
+    border-radius: 8px;
+}
+
+/* Top Window Title Bar */
+.terminal-bar {
+    background-color: #1e2227;
+    padding: 10px 15px;
+    border-bottom: 2px solid #2b3036;
+    border-radius: 6px 6px 0 0;
+    text-align: left;
+}
+
+.dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+.red { background-color: #ff5f56; }
+.yellow { background-color: #ffbd2e; }
+.green { background-color: #27c93f; }
+
+.bar-title {
+    color: #9da5b4;
+    font-size: 14px;
+    margin-left: 10px;
+}
+
+/* Inside the Terminal */
+.terminal-body {
+    padding: 25px;
+    text-align: left;
+}
+
+.prompt {
+    font-size: 18px;
+    margin: 8px 0;
+}
+
+.user {
+    color: #27c93f;
+    font-weight: bold;
+}
+
+.path {
+    color: #56b6c2;
+    font-weight: bold;
+}
+
+.output {
+    color: #abb2bf;
+    font-size: 16px;
+    margin: 6px 0;
+}
+
+/* Firmware Command Buttons */
+.menu-grid {
+    margin: 30px 0;
+    text-align: center;
+}
+
+.cmd-btn {
+    display: inline-block;
+    width: 240px;
+    padding: 18px 12px;
+    margin: 10px;
+    background-color: #181b1f;
+    color: #33ff33;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    border: 1px solid #33ff33;
+    border-radius: 4px;
+}
+
+/* Highlight for 14.02 */
+.cmd-btn.latest {
+    border: 2px solid #56b6c2;
+    color: #56b6c2;
+}
+
+/* Controller Cursor Hover State */
+.cmd-btn:hover {
+    background-color: #33ff33;
+    color: #0a0a0a;
+    border-color: #ffffff;
+}
+
+.cmd-btn.latest:hover {
+    background-color: #56b6c2;
+    color: #0a0a0a;
+}
+
+.bottom-prompt {
+    margin-top: 20px;
+}
+
+.cursor {
+    background-color: #33ff33;
+    color: #33ff33;
+}
