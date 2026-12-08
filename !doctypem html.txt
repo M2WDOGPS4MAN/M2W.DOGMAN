@@ -233,7 +233,7 @@
 
   <script>
     // Optional: Paste a permanent image URL between the quotes below so it loads automatically
-    const DEFAULT_BG_URL = "";
+    const DEFAULT_BG_URL = "bg.png";
 
     function setBackground(url) {
       if (!url) return;
