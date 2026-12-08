@@ -1,0 +1,262 @@
+<!doctype html>
+<html class="landing" lang="en" manifest="cache.appcache">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>root@ps4:~#</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Courier New", Courier, monospace;
+    }
+    body {
+      background-color: #0d1117;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: #c9d1d9;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .terminal {
+      background-color: rgba(22, 27, 34, 0.92);
+      border: 2px solid #30363d;
+      border-radius: 6px;
+      width: 100%;
+      max-width: 620px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8);
+      overflow: hidden;
+    }
+    .titlebar {
+      background-color: #21262d;
+      padding: 10px 14px;
+      border-bottom: 1px solid #30363d;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: #8b949e;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .red { background-color: #ff5f56; }
+    .yellow { background-color: #ffbd2e; }
+    .green { background-color: #27c93f; }
+    .title-text {
+      margin-left: 6px;
+    }
+    .screen {
+      padding: 24px;
+      text-align: left;
+    }
+    #brand {
+      font-size: 1.4rem;
+      color: #3fb950;
+      margin-bottom: 6px;
+    }
+    .prompt-user {
+      color: #3fb950;
+      font-weight: bold;
+    }
+    .prompt-path {
+      color: #58a6ff;
+      font-weight: bold;
+    }
+    .lede {
+      font-size: 0.95rem;
+      color: #8b949e;
+      margin-bottom: 20px;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .section-label {
+      color: #8b949e;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+    .options-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .opt {
+      background-color: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 4px;
+      padding: 12px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.05rem;
+      color: #c9d1d9;
+      flex: 1;
+      min-width: 160px;
+    }
+    .opt:hover {
+      border-color: #3fb950;
+    }
+    .opt input {
+      accent-color: #3fb950;
+      transform: scale(1.2);
+    }
+    .bg-bar {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .bg-input {
+      flex: 1;
+      background-color: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 4px;
+      padding: 10px;
+      color: #c9d1d9;
+      font-size: 0.9rem;
+    }
+    .bg-btn {
+      background-color: #21262d;
+      color: #3fb950;
+      border: 1px solid #30363d;
+      border-radius: 4px;
+      padding: 10px 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .bg-btn:hover {
+      border-color: #3fb950;
+    }
+    .btn {
+      background-color: #238636;
+      color: #ffffff;
+      border: 1px solid #2ea043;
+      border-radius: 4px;
+      padding: 15px;
+      font-size: 1.15rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 6px;
+      text-align: center;
+    }
+    .btn:hover {
+      background-color: #2ea043;
+    }
+    .output-box {
+      background-color: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 4px;
+      padding: 12px;
+      margin-top: 6px;
+      font-size: 0.95rem;
+      color: #3fb950;
+      min-height: 54px;
+    }
+    .count {
+      min-height: 1.2em;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="terminal">
+    <div class="titlebar">
+      <span class="dot red"></span>
+      <span class="dot yellow"></span>
+      <span class="dot green"></span>
+      <span class="title-text">bash &mdash; ps4-host (12.00&ndash;14.02)</span>
+    </div>
+
+    <div class="screen">
+      <div id="brand">
+        <span class="prompt-user">root@ps4</span>:<span class="prompt-path">~</span># ./MY_PS4_HOST.sh
+      </div>
+      <p class="lede">[OK] Kernel target: Orbis OS 12.00 &ndash; 14.02</p>
+
+      <main class="panel">
+        <form class="pick" id="pick">
+          <div>
+            <div class="section-label"># Select payload binary:</div>
+            <div class="options-row">
+              <label class="opt">
+                <input type="radio" name="payload" value="goldhen" checked />
+                <span>./goldhen.bin</span>
+              </label>
+              <label class="opt">
+                <input type="radio" name="payload" value="hen" />
+                <span>./hen.bin</span>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-label"># Execution flags:</div>
+            <div class="options-row">
+              <label class="opt opt-auto">
+                <input type="checkbox" id="auto" checked />
+                <span>--autostart</span>
+              </label>
+            </div>
+          </div>
+
+          <button class="btn" type="submit">[ EXECUTE PAYLOAD ]</button>
+
+          <div class="output-box">
+            <p class="count" id="count"></p>
+            <p class="count" id="cache" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <!-- Paste any website image URL right inside the terminal -->
+        <div style="margin-top: 16px;">
+          <div class="section-label"># Load background image from URL:</div>
+          <div class="bg-bar">
+            <input type="text" id="bg-url" class="bg-input" placeholder="https://example.com" />
+            <button type="button" class="bg-btn" onclick="applyWebBg()">Set</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // Optional: Paste a permanent image URL between the quotes below so it loads automatically
+    const DEFAULT_BG_URL = "";
+
+    function setBackground(url) {
+      if (!url) return;
+      document.body.style.backgroundImage =
+        "linear-gradient(rgba(13, 17, 23, 0.72), rgba(13, 17, 23, 0.72)), url('" + url + "')";
+    }
+
+    function applyWebBg() {
+      const url = document.getElementById("bg-url").value.trim();
+      if (url) {
+        localStorage.setItem("ps4_custom_bg", url);
+        setBackground(url);
+      }
+    }
+
+    // Load saved background or default URL on startup
+    const savedBg = localStorage.getItem("ps4_custom_bg") || DEFAULT_BG_URL;
+    if (savedBg) {
+      setBackground(savedBg);
+      document.getElementById("bg-url").value = savedBg;
+    }
+  </script>
+
+  <script src="launch.js"></script>
+</body>
+</html>
