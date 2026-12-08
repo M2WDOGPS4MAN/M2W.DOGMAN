@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>user@ps4-host:~$</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="terminal-window">
+        <!-- Top Window Bar -->
+        <div class="terminal-bar">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="bar-title">bash — ps4-exploit-host — 1920x1080</span>
+        </div>
+
+        <!-- Terminal Body -->
+        <div class="terminal-body">
+            <p class="prompt"><span class="user">root@ps4-host</span>:<span class="path">~</span>$ ./init_host.sh</p>
+            <p class="output">[OK] System initialized. Ready for payload selection.</p>
+            <p class="output">[INFO] Select target PS4 firmware directory below:</p>
+
+            <div class="menu-grid">
+                <a href="505/index.html" class="cmd-btn">./fw_5.05.sh</a>
+                <a href="672/index.html" class="cmd-btn">./fw_6.72.sh</a>
+                <a href="755/index.html" class="cmd-btn">./fw_7.55.sh</a>
+                <a href="900/index.html" class="cmd-btn">./fw_9.00.sh</a>
+                <a href="1100/index.html" class="cmd-btn">./fw_11.00_pppwn.sh</a>
+                <a href="1402/index.html" class="cmd-btn latest">./fw_14.02.sh [NEW]</a>
+            </div>
+
+            <p class="prompt bottom-prompt">
+                <span class="user">root@ps4-host</span>:<span class="path">~</span>$ <span class="cursor">_</span>
+            </p>
+        </div>
+    </div>
+
+</body>
+</html>
